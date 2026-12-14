@@ -1,0 +1,9 @@
+[nginx-scan]
+enabled  = true
+port     = http,https
+filter   = nginx-scan
+logpath  = /var/log/nginx/intranet_access.log
+           /var/log/nginx/www_nginx_access.log
+maxretry = 5
+findtime = 60
+bantime  = 120

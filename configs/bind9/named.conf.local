@@ -1,0 +1,9 @@
+zone "asir.lan" {
+    type master;
+    file "/var/lib/bind/db.asir.lan";
+};
+
+zone "10.168.192.in-addr.arpa" {
+    type master;
+    file "/var/lib/bind/db.10.168.192";
+};

@@ -1,0 +1,7 @@
+[Unit]
+Description=Monitorizacion activa de URLs web de asir.lan
+After=network-online.target asir-tunnel.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash -c '/usr/local/bin/check_web.sh >> /var/log/check_web.log 2>&1'

@@ -1,0 +1,21 @@
+server {
+    listen 192.168.10.21:80;
+    server_name www.asir.lan web-nginx.asir.lan;
+
+    root /var/www/www-nginx;
+    index index.html;
+
+    access_log /var/log/nginx/www_nginx_access.log tiempos;
+    error_log  /var/log/nginx/www_nginx_error.log warn;
+
+    location = /nginx_status {
+        stub_status;
+        allow 127.0.0.1;
+        allow 192.168.10.0/24;
+        deny all;
+    }
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}
